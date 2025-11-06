@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quizz — Forças Interiores do Professor</title>
   <style>
-    body { font-family: Arial, sans-serif; background:#FF5C00; color: #220583 ; margin:0; padding:20px; }
-    .container { max-width:700px; margin:auto; background:#FF5C00; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
-    h1 { text-align:center; color; #FF5C00 }
-    .question { margin-bottom:25px; }
-    label { display:block; margin-bottom:8px; cursor:pointer; }
-    input[type=radio] { margin-right:8px; }
-    button { background:#FF5C00; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-size:16px; transition: background 0.3s; }
-    button:hover { background:#FF5C00; }
-    .result { text-align:center; background:#FF5C00; padding:20px; border-radius:8px; margin-top:20px; display:none; }
+    body { font-family: Arial, sans-serif; background: #ffffff; color: #FF5C00; margin:0; padding:20px; }
+    .container { max-width:700px; margin:auto; background:#ffffff; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    h1 { text-align:center; color: #FF5C00; }
+    .question h2 { color: #220583; }
+    label { display:block; margin-bottom:8px; cursor:pointer; color: #FF5C00; }
+    input[type=radio] { margin-right:8px; accent-color: #FF5C00; }
+    button { background:#FF5C00; color:#ffffff; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-size:16px; transition: background 0.3s; }
+    button:hover { background:#e04c00; }
+    .result { text-align:center; background:#dfe6e9; padding:20px; border-radius:8px; margin-top:20px; display:none; }
+    .question-number { display:inline-block; width:25px; height:25px; line-height:25px; text-align:center; margin-right:8px; border-radius:4px; background:#FF5C00; color:#ffffff; font-weight:bold; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>🎯 Quizz — Forças Interiores do Professor</h1>
+    <h1><span class="emoji">🎯</span> Quizz — Forças Interiores do Professor</h1>
     <form id="quizForm">
       <div id="quiz"></div>
       <button type="submit">Ver Resultado</button>
@@ -35,34 +36,20 @@
       { question: "6️⃣ Como reage quando sente irritação ou stress na sala de aula?", answers: {a: "Tento ignorar, mas fico tenso por dentro.", b: "Faço uma pausa curta e respiro antes de responder.", c: "Transformo o momento numa oportunidade de conversa ou descontração."} },
       { question: "7️⃣ O que o faz sentir-se realizado como professor?", answers: {a: "Cumprir o programa e atingir os resultados esperados.", b: "Ver os alunos a participarem e compreenderem o conteúdo.", c: "Sentir que os alunos crescem não só em saber, mas também em humanidade."} }
     ];
+
     const quizContainer = document.getElementById("quiz");
-    const resultContainer = document.getElementById("result");
     const form = document.getElementById("quizForm");
 
     quizData.forEach((q,index)=>{
       const div=document.createElement("div");
       div.classList.add("question");
-      div.innerHTML=`<h2>${q.question}</h2>${Object.keys(q.answers).map(letter=>`<label><input type="radio" name="question${index}" value="${letter}">${q.answers[letter]}</label>`).join("")}`;
+      div.innerHTML=`<h2><span class='question-number'>${index+1}</span>${q.question}</h2>${Object.keys(q.answers).map(letter=>`<label><input type="radio" name="question${index}" value="${letter}">${q.answers[letter]}</label>`).join("")}`;
       quizContainer.appendChild(div);
     });
 
     form.addEventListener("submit",function(e){
       e.preventDefault();
-      const answers=form.querySelectorAll("input[type=radio]:checked");
-      if(answers.length<quizData.length){alert("⚠️ Por favor, responda a todas as perguntas antes de ver o resultado."); return;}
-      let countA=0,countB=0,countC=0;
-      answers.forEach(a=>{if(a.value==="a") countA++; if(a.value==="b") countB++; if(a.value==="c") countC++;});
-      let resultText="";
-      if(countA>countB && countA>countC){ resultText="✨ Tem grande força e rigor, mas pode beneficiar de mais leveza e flexibilidade."; }
-      else if(countB>=countA && countB>=countC){ resultText="🌿 Equilibrado e consciente — mantém o foco e a empatia. Continue a nutrir o seu autoconhecimento."; }
-      else { resultText="💫 Inspira pela autenticidade — ensina com o coração e aprende com cada experiência."; }
-      resultContainer.innerHTML=`<h2>O seu resultado:</h2><p>${resultText}</p>`;
-      resultContainer.style.display="block";
-      window.scrollTo(0,document.body.scrollHeight);
     });
   </script>
 </body>
 </html>
-
-
-
